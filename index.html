@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sicherheit: Skripte und Styles nur aus eigenen Dateien, Daten nur von Open-Meteo -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com; base-uri 'none'; form-action 'none'">
+  <title>Wetter: Ortssuche und 7-Tage-Vorhersage</title>
+  <meta name="description" content="Wetter-App mit Ortssuche und 7-Tage-Vorhersage, Daten von Open-Meteo.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="img/logo.png" width="56" height="56" alt="AIMN Logo">
+    <div>
+      <h1>Wetter</h1>
+      <p class="muted">Ort suchen und die Vorhersage für 7 Tage ansehen</p>
+    </div>
+  </header>
+
+  <main>
+    <form id="search" class="search" role="search" novalidate>
+      <label for="q">Ort suchen</label>
+      <div class="row">
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="z. B. Hamburg" minlength="2" maxlength="80" required>
+        <button type="submit">Suchen</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <ul id="results" class="results" hidden aria-label="Gefundene Orte"></ul>
+
+    <section id="current" class="card" hidden aria-labelledby="placeName">
+      <h2 id="placeName"></h2>
+      <p id="placeInfo" class="muted"></p>
+      <div class="now">
+        <span id="nowIcon" class="icon big" aria-hidden="true"></span>
+        <div>
+          <p id="nowTemp" class="temp"></p>
+          <p id="nowText"></p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Gefühlt</dt><dd id="nowFeels"></dd></div>
+        <div><dt>Luftfeuchtigkeit</dt><dd id="nowHum"></dd></div>
+        <div><dt>Wind</dt><dd id="nowWind"></dd></div>
+        <div><dt>Niederschlag</dt><dd id="nowRain"></dd></div>
+        <div><dt>Sonnenaufgang</dt><dd id="sunrise"></dd></div>
+        <div><dt>Sonnenuntergang</dt><dd id="sunset"></dd></div>
+      </dl>
+      <p id="nowTime" class="muted small"></p>
+    </section>
+
+    <section id="forecast" hidden aria-labelledby="fcH">
+      <h2 id="fcH">7-Tage-Vorhersage</h2>
+      <ol id="days" class="days"></ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Wetterdaten: <a href="https://open-meteo.com/">Open-Meteo.com</a>, Lizenz
+      <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>.
+      Ortssuche: Open-Meteo Geocoding auf Basis von GeoNames.</p>
+    <p class="small">Übungsprojekt, ohne Gewähr. Die App speichert nichts in deinem Browser.</p>
+  </footer>
+</body>
+</html>

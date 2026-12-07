@@ -1,0 +1,77 @@
+/* Grundfarben: hell, im Dunkelmodus automatisch dunkel */
+:root{
+  --bg:#eef4fa; --card:#ffffff; --ink:#14212e; --muted:#5a6878; --line:#d5dfe9;
+  --accent:#1d63b8; --accent-ink:#ffffff; --error:#b3261e;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1720; --card:#1a2530; --ink:#e7eef5; --muted:#9fb0c2; --line:#2c3a48; --accent:#6aa8f0; --accent-ink:#0f1720; --error:#ff8a80}
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none !important}   /* "hidden" gilt immer, auch wenn eine Regel display setzt */
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top,main,.foot{max-width:960px;margin:0 auto;padding:0 16px}
+.top{padding-top:28px;display:flex;align-items:center;gap:14px}
+.logo{width:56px;height:56px;border-radius:14px;flex:none}
+h1{margin:0;font-size:32px}
+h2{margin:0 0 4px;font-size:22px}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+a{color:var(--accent)}
+
+/* Suche */
+.search{margin:20px 0 8px}
+.search label{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex;gap:8px}
+input,button{font:inherit}
+input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button{padding:10px 16px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.status{min-height:24px;margin:4px 0 12px}
+.status.error{color:var(--error);font-weight:600}
+
+/* Trefferliste */
+.results{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.results button{width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.results button span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+
+/* Aktuelles Wetter */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:24px}
+.now{display:flex;align-items:center;gap:16px;margin:16px 0}
+.icon{line-height:1}
+.icon.big{font-size:64px}
+.temp{font-size:44px;font-weight:700;line-height:1.1}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 12px}
+.facts div{border-top:1px solid var(--line);padding-top:6px}
+.facts dt{font-size:14px;color:var(--muted)}
+.facts dd{margin:0;font-weight:600}
+
+/* 7 Tage */
+.days{list-style:none;margin:12px 0 32px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:10px}
+.days li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.days .day{font-weight:700}
+.days .icon{font-size:36px;margin:4px 0}
+.days .max{font-size:20px;font-weight:700}
+.days .min{color:var(--muted)}
+
+.foot{padding-bottom:32px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted)}
+.foot p{margin-bottom:6px}
+
+/* nur für Screenreader sichtbar */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Smartphone: Tage untereinander, kompakt in einer Zeile */
+@media (max-width:560px){
+  .days{grid-template-columns:1fr}
+  .days li{display:grid;grid-template-columns:5.5em 2.2em 1fr auto;align-items:center;gap:2px 8px}
+  .days .icon{font-size:26px;margin:0;grid-row:span 2}
+  .days .day{grid-row:span 2}
+  .days .desc{grid-column:3}
+  .days .temps{grid-column:4;grid-row:1;text-align:right}
+  .days .rain,.days .wind{grid-column:3 / span 2;font-size:14px}
+  .days .wind{grid-column:3 / span 2}
+}
